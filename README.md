@@ -2,6 +2,8 @@
 
 Portfolio personal desarrollado para mostrar mi trayectoria profesional, experiencia, habilidades técnicas y proyectos como desarrollador Full-Stack.
 
+🌐 **Live Demo:** [Portfolio](https://portfolio-vert-three-12.vercel.app/)
+
 ## 🚀 Sobre el proyecto
 
 Este portfolio nace con el objetivo de presentar mi perfil profesional como desarrollador Full-Stack, mostrando mi experiencia en el desarrollo de aplicaciones web, los proyectos en los que he trabajado y las tecnologías con las que tengo experiencia.
@@ -114,6 +116,7 @@ Me encuentro en constante aprendizaje, explorando nuevas tecnologías y profundi
 
 ## 📬 Contacto
 
+- **Portfolio:** [Portfolio](https://portfolio-vert-three-12.vercel.app/)
 - **GitHub:** [antonii05](https://github.com/antonii05)
 - **LinkedIn:** [Antonio Blázquez Jiménez](https://linkedin.com/in/antonio-josebj/)
 - **Email:** [Antonio Blázquez Jiménez](mailto:nombre@dominio.com)
