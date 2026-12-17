@@ -1,9 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { PROFILE } from "../data/cv";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const NAV_LINKS = [
   { href: "#proyecto", label: "Proyecto" },
@@ -45,6 +49,66 @@ export function Navbar() {
     getServerThemeSnapshot
   );
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const progressRef = useRef<HTMLSpanElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    const progress = progressRef.current;
+    if (!header || !progress) return;
+
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(header, {
+        y: -18,
+        opacity: 0,
+        duration: 0.6,
+        ease: "power3.out",
+        clearProps: "transform",
+      });
+
+      gsap.to(progress, {
+        scaleX: 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: document.documentElement,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 0.25,
+        },
+      });
+    });
+
+    return () => mm.revert();
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const menu = mobileMenuRef.current;
+    if (!menu) return;
+
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(menu, {
+        y: -10,
+        opacity: 0,
+        duration: 0.25,
+        ease: "power2.out",
+        clearProps: "transform",
+      });
+      gsap.from(menu.querySelectorAll("li"), {
+        x: -8,
+        opacity: 0,
+        duration: 0.25,
+        stagger: 0.04,
+        ease: "power2.out",
+        clearProps: "transform",
+      });
+    });
+
+    return () => mm.revert();
+  }, [menuOpen]);
 
   const toggleTheme = () => {
     const next: Theme = theme === "dark" ? "light" : "dark";
@@ -54,23 +118,31 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-4 z-50 mx-auto w-full max-w-6xl px-4 sm:px-6">
+    <header
+      ref={headerRef}
+      className="sticky top-4 z-50 mx-auto w-full max-w-6xl px-4 sm:px-6"
+    >
       <nav
         aria-label="Navegación principal"
-        className="flex items-center justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface-glass)] px-4 py-3 backdrop-blur-xl shadow-sm transition-colors"
+        className="relative overflow-hidden flex items-center justify-between rounded-2xl border border-(--border) bg-(--surface-glass) px-4 py-3 backdrop-blur-xl shadow-sm transition-colors"
       >
+        <span
+          ref={progressRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-(--accent)"
+        />
         <a
           href="#inicio"
-          className="flex items-center gap-3 text-sm font-semibold tracking-tight text-[var(--text-primary)]"
+          className="flex items-center gap-3 text-sm font-semibold tracking-tight text-foreground"
         >
           <Image
             src={`/${PROFILE.avatar}`}
             width={72}
             height={72}
             alt={PROFILE.name}
-            className="h-9 w-9 rounded-xl border border-[var(--border)] object-cover shadow-sm"
+            className="h-9 w-9 rounded-xl border border-(--border)ct-cover shadow-sm"
           />
-          <span className="hidden sm:inline">Antonio Blázquez</span>
+          <span className="hidden sm:inline">Antonio Blázquez Jiménez</span>
         </a>
 
         <ul className="hidden md:flex items-center gap-1">
@@ -78,7 +150,7 @@ export function Navbar() {
             <li key={item.href}>
               <a
                 href={item.href}
-                className="rounded-lg px-3 py-1.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-muted)] hover:text-[var(--text-primary)]"
+                className="rounded-lg px-3 py-1.5 text-sm font-medium text-(--text-secondary) transition-colors hover:bg-(--surface-muted) hover:text-foreground"
               >
                 {item.label}
               </a>
@@ -93,14 +165,14 @@ export function Navbar() {
             aria-label={
               theme === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro"
             }
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)] cursor-pointer"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-(--border) bg-(--surface) text-(--text-secondary) transition-colors hover:border-(--accent) hover:text-foreground cursor-pointer"
           >
             {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
 
           <a
             href="#contacto"
-            className="hidden sm:inline-flex items-center rounded-xl bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+            className="hidden sm:inline-flex items-center rounded-xl bg-(--accent) px-3.5 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90"
           >
             Hablemos
           </a>
@@ -110,7 +182,7 @@ export function Navbar() {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label="Abrir menú"
             aria-expanded={menuOpen}
-            className="flex md:hidden h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)] cursor-pointer"
+            className="flex md:hidden h-9 w-9 items-center justify-center rounded-xl border border-(--border) bg-(--surface) text-foreground cursor-pointer"
           >
             {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -118,14 +190,17 @@ export function Navbar() {
       </nav>
 
       {menuOpen && (
-        <div className="mt-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-lg md:hidden">
+        <div
+          ref={mobileMenuRef}
+          className="mt-2 rounded-2xl border border-(--border) bg-(--surface) p-3 shadow-lg md:hidden"
+        >
           <ul className="flex flex-col gap-1">
             {NAV_LINKS.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className="block rounded-xl px-3 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-muted)] hover:text-[var(--text-primary)]"
+                  className="block rounded-xl px-3 py-2 text-sm font-medium text-(--text-secondary) transition-colors hover:bg-(--surface-muted) hover:text-foreground"
                 >
                   {item.label}
                 </a>

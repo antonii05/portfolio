@@ -15,6 +15,7 @@ import { ContactForm } from "./components/ContactForm";
 import { CopyButton } from "./components/CopyButton";
 import { EchoNowShowcase } from "./components/EchoNowShowcase";
 import { ExperienceSection } from "./components/ExperienceSection";
+import { GsapAnimator } from "./components/GsapAnimator";
 import { Navbar } from "./components/Navbar";
 import {
   EDUCATION,
@@ -34,7 +35,7 @@ function SectionHeader({
   description: string;
 }) {
   return (
-    <div className="max-w-2xl mb-10">
+    <div data-gsap="section-header" className="max-w-2xl mb-10">
       <p className="font-mono text-xs font-semibold uppercase tracking-widest text-(--accent)">
         {eyebrow}
       </p>
@@ -53,35 +54,55 @@ export default function Home() {
     <div id="inicio" className="min-h-screen flex flex-col">
       <Navbar />
 
-      <main className="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 pt-10 pb-24 space-y-24 sm:space-y-28">
-        {/* HERO SECTION */}
-        <section className="grid gap-6 lg:grid-cols-12 items-stretch pt-4">
-          <div className="lg:col-span-8 flex flex-col justify-between rounded-3xl border border-(--border) bg-(--surface) p-7 sm:p-10 relative overflow-hidden">
+      <GsapAnimator>
+        <main className="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 pt-10 pb-24 space-y-24 sm:space-y-28">
+          {/* HERO SECTION */}
+          <section className="grid gap-6 lg:grid-cols-12 items-stretch pt-4">
             <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-(--accent-soft) blur-3xl"
-            />
+              data-gsap="hero-card"
+              className="lg:col-span-8 flex flex-col justify-between rounded-3xl border border-(--border) bg-(--surface) p-7 sm:p-10 relative overflow-hidden"
+            >
+              <div
+                data-gsap="hero-orb"
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-(--accent-soft) blur-3xl"
+              />
 
-            <div className="relative">
-              <div className="inline-flex items-center gap-2 rounded-full border border-(--border) bg-(--surface-muted) px-3.5 py-1.5 text-xs font-medium text-(--text-secondary)">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>Disponible para oportunidades · {PROFILE.location}</span>
+              <div className="relative">
+                <div
+                  data-gsap="hero-item"
+                  className="inline-flex items-center gap-2 rounded-full border border-(--border) bg-(--surface-muted) px-3.5 py-1.5 text-xs font-medium text-(--text-secondary)"
+                >
+                  <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span>Disponible para oportunidades · {PROFILE.location}</span>
+                </div>
+
+                <h1
+                  data-gsap="hero-item"
+                  className="mt-6 text-3xl sm:text-5xl font-bold tracking-tight text-foreground leading-[1.12]"
+                >
+                  {PROFILE.name}
+                </h1>
+
+                <p
+                  data-gsap="hero-item"
+                  className="mt-3 text-lg sm:text-xl font-semibold text-(--accent)"
+                >
+                  {PROFILE.headline}
+                </p>
+
+                <p
+                  data-gsap="hero-item"
+                  className="mt-5 max-w-2xl text-sm sm:text-base leading-relaxed text-(--text-secondary)"
+                >
+                  {PROFILE.summary}
+                </p>
               </div>
 
-              <h1 className="mt-6 text-3xl sm:text-5xl font-bold tracking-tight text-foreground leading-[1.12]">
-                {PROFILE.name}
-              </h1>
-
-              <p className="mt-3 text-lg sm:text-xl font-semibold text-(--accent)">
-                {PROFILE.headline}
-              </p>
-
-              <p className="mt-5 max-w-2xl text-sm sm:text-base leading-relaxed text-(--text-secondary)">
-                {PROFILE.summary}
-              </p>
-            </div>
-
-            <div className="relative mt-8 flex flex-wrap items-center gap-3">
+              <div
+                data-gsap="hero-item"
+                className="relative mt-8 flex flex-wrap items-center gap-3"
+              >
               <a
                 href="#proyecto"
                 className="inline-flex items-center gap-2 rounded-xl bg-(--accent) px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
@@ -102,7 +123,10 @@ export default function Home() {
           </div>
 
           {/* RIGHT SUMMARY CARD */}
-          <aside className="lg:col-span-4 flex flex-col justify-between gap-4 rounded-3xl border border-(--border) bg-(--surface) p-7">
+          <aside
+            data-gsap="hero-card"
+            className="lg:col-span-4 flex flex-col justify-between gap-4 rounded-3xl border border-(--border) bg-(--surface) p-7"
+          >
             <div className="space-y-5">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3.5">
@@ -144,6 +168,7 @@ export default function Home() {
                     (item) => (
                       <span
                         key={item}
+                        data-gsap="hero-tag"
                         className="rounded-lg border border-(--border) bg-(--surface-muted) px-2.5 py-1 font-mono text-xs text-foreground"
                       >
                         {item}
@@ -173,6 +198,7 @@ export default function Home() {
                   {PROFILE.languages.map((lang) => (
                     <span
                       key={lang.name}
+                      data-gsap="hero-tag"
                       className="inline-flex items-center gap-1.5 rounded-lg border border-(--border) bg-(--surface-muted) px-2.5 py-1 text-xs text-(--text-secondary)"
                     >
                       <Globe className="h-3 w-3 text-(--accent)" />
@@ -232,12 +258,13 @@ export default function Home() {
             description="Tecnologías empleadas en producción y proyectos propios junto a competencias clave para el trabajo en equipo."
           />
 
-          <div className="grid gap-6 md:grid-cols-3">
+          <div data-gsap="card-grid" className="grid gap-6 md:grid-cols-3">
             {SKILL_GROUPS.map((group, idx) => {
               const Icon = idx === 0 ? Code2 : idx === 1 ? Cpu : Layers;
               return (
                 <div
                   key={group.id}
+                  data-gsap="card-item"
                   className="rounded-3xl border border-(--border) bg-(--surface) p-6"
                 >
                   <div className="flex items-center gap-3">
@@ -249,10 +276,11 @@ export default function Home() {
                     </h3>
                   </div>
 
-                  <div className="mt-5 flex flex-wrap gap-2">
+                  <div data-gsap="pill-group" className="mt-5 flex flex-wrap gap-2">
                     {group.items.map((skill) => (
                       <span
                         key={skill}
+                        data-gsap="pill"
                         className="rounded-xl border border-(--border) bg-(--surface-muted) px-3 py-1.5 font-mono text-xs text-(--text-secondary)"
                       >
                         {skill}
@@ -264,15 +292,19 @@ export default function Home() {
             })}
           </div>
 
-          <div className="mt-6 rounded-3xl border border-(--border) bg-(--surface) p-6 sm:p-8">
+          <div
+            data-gsap="reveal"
+            className="mt-6 rounded-3xl border border-(--border) bg-(--surface) p-6 sm:p-8"
+          >
             <div className="flex items-center gap-2.5 text-sm font-bold text-foreground">
               <Sparkles className="h-4 w-4 text-(--accent)" />
               <span>Competencias profesionales</span>
             </div>
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div data-gsap="pill-group" className="mt-4 flex flex-wrap gap-2">
               {SOFT_SKILLS.map((skill) => (
                 <span
                   key={skill}
+                  data-gsap="pill"
                   className="rounded-full border border-(--border) bg-(--surface-muted) px-3.5 py-1.5 text-xs font-medium text-(--text-secondary)"
                 >
                   {skill}
@@ -290,10 +322,11 @@ export default function Home() {
             description="Recorrido formativo oficial desde sistemas y redes hasta desarrollo multiplataforma y aplicaciones web."
           />
 
-          <div className="grid gap-6 md:grid-cols-3">
+          <div data-gsap="card-grid" className="grid gap-6 md:grid-cols-3">
             {EDUCATION.map((edu, index) => (
               <article
                 key={edu.id}
+                data-gsap="card-item"
                 className="flex flex-col justify-between rounded-3xl border border-(--border) bg-(--surface) p-6 transition-colors hover:border-(--accent-soft-border)"
               >
                 <div>
@@ -339,8 +372,8 @@ export default function Home() {
             description="Puedes escribirme directamente por correo, llamarme o revisar el código de EchoNow en GitHub."
           />
 
-          <div className="grid gap-6 lg:grid-cols-12 items-start">
-            <div className="lg:col-span-5 space-y-4">
+          <div data-gsap="card-grid" className="grid gap-6 lg:grid-cols-12 items-start">
+            <div data-gsap="card-item" className="lg:col-span-5 space-y-4">
               <div className="rounded-3xl border border-(--border) bg-(--surface) p-6 space-y-5">
                 <div className="flex items-center gap-3.5 pb-4 border-b border-(--border)">
                   <Image
@@ -393,7 +426,7 @@ export default function Home() {
                       </a>
                     </div>
                   </div>
-                  <CopyButton value="+34694420542" />
+                  <CopyButton value="+34694420542" label="Copiar" />
                 </div>
 
                 <div className="flex items-center justify-between gap-3 pt-4 border-t border-(--border)">
@@ -424,12 +457,13 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="lg:col-span-7">
+            <div data-gsap="card-item" className="lg:col-span-7">
               <ContactForm />
             </div>
           </div>
         </section>
       </main>
+      </GsapAnimator>
 
       <footer className="border-t border-(--border) bg-(--surface) py-8">
         <div className="mx-auto flex max-w-6xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 text-xs text-(--text-muted)">
